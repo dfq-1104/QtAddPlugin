@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{20C44F4D-0B13-48A9-99A1-0E2D76E6ECD7}</ProjectGuid>
+    <Keyword>MakeFileProj</Keyword>
+    <RootNamespace>ContainerAddQt</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <PlatformToolset>v141</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <!-- Visual Studio delegates builds to build.cmd and debugs the CMake output executable. -->
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\..\build\qt-msvc2017\bin\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\..\build\qt-msvc2017\vs\$(Configuration)\</IntDir>
+    <QtDirectory Condition="'$(QTDIR)' != ''">$(QTDIR)</QtDirectory>
+    <QtDirectory Condition="'$(QtDirectory)' == ''">C:\Qt\Qt5.14.2\5.14.2\msvc2017_64</QtDirectory>
+    <NMakeBuildCommandLine>call &quot;$(ProjectDir)build.cmd&quot; $(Configuration)</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>call &quot;$(ProjectDir)build.cmd&quot; $(Configuration) rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>call &quot;$(ProjectDir)build.cmd&quot; $(Configuration) clean</NMakeCleanCommandLine>
+    <NMakeOutput>$(OutDir)ContainerAddQt.exe</NMakeOutput>
+    <NMakeIncludeSearchPath>$(QtDirectory)\include;$(QtDirectory)\include\QtCore;$(QtDirectory)\include\QtGui;$(QtDirectory)\include\QtWidgets;$(QtDirectory)\include\QtNetwork</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>$(NMakeOutput)</LocalDebuggerCommand>
+    <LocalDebuggerCommandArguments>--start-container &quot;$(ProjectDir)..\..\linux&quot;</LocalDebuggerCommandArguments>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="CallWindow.cpp" />
+    <ClCompile Include="AddHttpPlugin.cpp" />
+    <ClCompile Include="ContainerStartup.cpp" />
+    <ClInclude Include="CallWindow.h" />
+    <ClInclude Include="AddService.h" />
+    <ClInclude Include="ContainerStartup.h" />
+    <None Include="CMakeLists.txt" />
+    <None Include="build.cmd" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,7 @@
+/build/
+/.vs/
+/x64/
+/windows/qt/x64/
+*.vcxproj.user
+__pycache__/
+*.pyc

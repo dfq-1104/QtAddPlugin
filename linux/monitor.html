@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux 容器调用记录</title>
+<style>
+  :root { color-scheme: light; --ink: #172d46; --muted: #486178; --line: #cbd9e4; --teal: #007268; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #edf3f7; color: var(--ink); font: 16px/1.5 "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif; }
+  main { width: min(940px, calc(100% - 40px)); margin: 48px auto; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 26px; flex-wrap: wrap; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.25; letter-spacing: -.035em; }
+  h2 { font-size: 18px; }
+  .sub { margin-top: 8px; color: var(--muted); }
+  #status { color: var(--teal); padding-top: 7px; font-size: 14px; }
+  #status[data-offline] { color: #914719; }
+  .sample { background: #fff; border-left: 4px solid var(--teal); padding: 22px clamp(16px, 4vw, 30px); margin-bottom: 26px; }
+  .sample p { color: var(--muted); font-size: 14px; }
+  #latest { display: block; color: var(--ink); margin-top: 7px; font: 600 clamp(17px, 4vw, 31px)/1.35 Consolas, "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
+  .list-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
+  .list-head p { color: var(--muted); font-size: 14px; }
+  .table { overflow-x: auto; border: 1px solid var(--line); background: #fff; }
+  table { border-collapse: collapse; min-width: 560px; width: 100%; text-align: left; white-space: nowrap; }
+  td, th { padding: 11px 15px; border-bottom: 1px solid var(--line); }
+  th { background: #e1ebf2; font-size: 13px; color: var(--muted); }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody td { font-variant-numeric: tabular-nums; }
+  tbody td:nth-child(5) { color: var(--teal); font-weight: 700; }
+  #empty { padding: 16px; color: var(--muted); }
+  @media (max-width: 540px) { main { margin-top: 26px; } }
+</style>
+<main>
+  <!-- 上方显示最近一次调用，下方列出服务进程保留的调用明细。 -->
+  <header>
+    <div>
+      <h1>Linux 容器调用记录</h1>
+      <p class="sub"><code>libadd.so</code> 实际执行的 <code>add</code> 调用</p>
+    </div>
+    <span id="status" role="status">正在连接容器</span>
+  </header>
+  <section class="sample" aria-label="最近一次调用">
+    <p>最近一次调用</p>
+    <output id="latest">等待调用</output>
+  </section>
+  <section aria-labelledby="history">
+    <div class="list-head">
+      <h2 id="history">最近 50 条</h2>
+      <p id="count">累计 0 次</p>
+    </div>
+    <div class="table" tabindex="0" aria-label="调用记录表格">
+      <p id="empty">在 Windows 窗口点击「调用 add」，结果会自动出现在这里。</p>
+      <table id="table" hidden>
+        <thead><tr><th>序号</th><th>时间</th><th>参数 a</th><th>参数 b</th><th>返回值</th><th>库内耗时</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+  const connectionStatus = document.querySelector('#status');
+  const latest = document.querySelector('#latest');
+  const count = document.querySelector('#count');
+  const empty = document.querySelector('#empty');
+  const table = document.querySelector('#table');
+  const clock = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'short', timeStyle: 'medium', hour12: false });
+
+  async function refresh() {
+    try {
+      // 使用同源的 JSON 接口，每轮都向服务请求当前快照。
+      const response = await fetch('/calls', { cache: 'no-store' });
+      if (!response.ok) throw new Error(response.status);
+      const snapshot = await response.json();
+      const first = snapshot.calls[0];
+      latest.textContent = first ? `add(${first.a}, ${first.b}) = ${first.result}` : '等待调用';
+      count.textContent = `累计 ${snapshot.count} 次`;
+      // 用浏览器本地时间显示服务的 UTC 时间戳，单元格通过 textContent 填入。
+      const rows = snapshot.calls.map(call => {
+        const row = document.createElement('tr');
+        for (const value of [call.id, clock.format(new Date(call.time)), call.a, call.b,
+          call.result, `${call.elapsed_ms.toFixed(3)} ms`]) {
+          row.insertCell().textContent = value;
+        }
+        return row;
+      });
+      table.tBodies[0].replaceChildren(...rows);
+      table.hidden = !first;
+      empty.hidden = Boolean(first);
+      connectionStatus.textContent = '已连接 · 自动刷新';
+      connectionStatus.removeAttribute('data-offline');
+    } catch {
+      // 失败时保留上一份记录，只更新连接状态。
+      connectionStatus.textContent = '无法连接容器 · 正在重试';
+      connectionStatus.setAttribute('data-offline', '');
+    } finally {
+      // 等本轮完成后再安排下一轮，断线期间也会继续重试。
+      setTimeout(refresh, 1200);
+    }
+  }
+  refresh();
+</script>
+</html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 528" width="1120" height="528" role="img" aria-labelledby="title desc">
+<title id="title">一次异步加法调用</title>
+<desc id="desc">Qt 窗口发起异步请求，HTTP 插件处理结果，Linux 服务调用 C 函数。界面回调与请求清理分别连接到 finished。</desc>
+<g font-family="Microsoft YaHei">
+<rect x="0" y="0" width="1120" height="528" rx="20" fill="#f5f8fc"/>
+<text x="34" y="52" fill="#16283c" font-size="27" font-weight="700" text-anchor="start">一次异步加法调用</text>
+<rect x="47" y="83" width="260" height="65" rx="10" fill="#eaf2fb" stroke="#cfdae7"/>
+<text x="177" y="112" fill="#234f87" font-size="18" font-weight="700" text-anchor="middle">Qt 窗口</text>
+<text x="177" y="135" fill="#415872" font-size="16" font-weight="400" text-anchor="middle">读取输入并更新界面</text>
+<rect x="430" y="83" width="260" height="65" rx="10" fill="#eaf2fb" stroke="#cfdae7"/>
+<text x="560" y="112" fill="#234f87" font-size="18" font-weight="700" text-anchor="middle">Qt HTTP 插件</text>
+<text x="560" y="135" fill="#415872" font-size="16" font-weight="400" text-anchor="middle">发请求、计时、解析</text>
+<rect x="813" y="83" width="260" height="65" rx="10" fill="#e7f5f1" stroke="#cfdae7"/>
+<text x="943" y="112" fill="#0b6158" font-size="18" font-weight="700" text-anchor="middle">Linux 容器</text>
+<text x="943" y="135" fill="#415872" font-size="16" font-weight="400" text-anchor="middle">校验参数并执行 C 函数</text>
+<path d="M 177 148 V 422" fill="none" stroke="#cfdae7" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M 560 148 V 422" fill="none" stroke="#cfdae7" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M 943 148 V 422" fill="none" stroke="#cfdae7" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="369" y="175" fill="#16283c" font-size="16" font-weight="700" text-anchor="middle" font-family="Consolas">add(2, 3, this, complete)</text>
+<path d="M 177 187 L 558 187" fill="none" stroke="#234f87" stroke-width="2"/>
+<path d="M 551 191 L 560 187 L 551 183 Z" fill="#234f87"/>
+<text x="751" y="225" fill="#16283c" font-size="16" font-weight="700" text-anchor="middle" font-family="Consolas">GET /add?a=2&amp;b=3</text>
+<path d="M 560 237 L 941 237" fill="none" stroke="#234f87" stroke-width="2"/>
+<path d="M 934 241 L 943 237 L 934 233 Z" fill="#234f87"/>
+<text x="931" y="265" fill="#0b6158" font-size="16" font-weight="400" text-anchor="end">校验后通过 ctypes 调用 add</text>
+<text x="751" y="302" fill="#0b6158" font-size="16" font-weight="700" text-anchor="middle">HTTP 200 · 文本 5</text>
+<path d="M 943 314 L 562 314" fill="none" stroke="#0b6158" stroke-width="2"/>
+<path d="M 569 310 L 560 314 L 569 318 Z" fill="#0b6158"/>
+<text x="369" y="352" fill="#0b6158" font-size="16" font-weight="700" text-anchor="middle">finished 后执行 complete(5, 空错误)</text>
+<path d="M 560 364 L 179 364" fill="none" stroke="#0b6158" stroke-width="2"/>
+<path d="M 186 360 L 177 364 L 186 368 Z" fill="#0b6158"/>
+<text x="51" y="406" fill="#415872" font-size="16" font-weight="400" text-anchor="start">显示 5，恢复按钮</text>
+<text x="576" y="406" fill="#415872" font-size="16" font-weight="400" text-anchor="start">安排 reply-&gt;deleteLater()</text>
+<rect x="38" y="442" width="1044" height="54" rx="10" fill="#e7f5f1" stroke="#bfdad4"/>
+<text x="57" y="476" fill="#415872" font-size="16" font-weight="400" text-anchor="start">窗口提前销毁时，界面回调自动断开。请求继续完成或被计时器中止，清理由独立连接负责。</text>
+</g>
+</svg>

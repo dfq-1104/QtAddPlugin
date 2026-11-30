@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 383" width="1120" height="383" role="img" aria-labelledby="title desc">
+<title id="title">从插件文件到 AddService 指针</title>
+<desc id="desc">文件路径、插件实例化和接口查询是三个不同阶段，每个阶段需要各自的日志。</desc>
+<g font-family="Microsoft YaHei">
+<rect x="0" y="0" width="1120" height="383" rx="20" fill="#f5f8fc"/>
+<text x="34" y="52" fill="#16283c" font-size="27" font-weight="700" text-anchor="start">从插件文件到 AddService 指针</text>
+<rect x="38" y="100" width="306" height="72" rx="10" fill="#eaf2fb" stroke="#cfdae7"/>
+<text x="191" y="129" fill="#234f87" font-size="18" font-weight="700" text-anchor="middle">定位插件文件</text>
+<text x="191" y="152" fill="#415872" font-size="16" font-weight="400" text-anchor="middle">applicationDirPath() + 相对路径</text>
+<rect x="407" y="100" width="306" height="72" rx="10" fill="#eaf2fb" stroke="#cfdae7"/>
+<text x="560" y="129" fill="#234f87" font-size="18" font-weight="700" text-anchor="middle">创建插件根对象</text>
+<text x="560" y="152" fill="#415872" font-size="16" font-weight="400" text-anchor="middle">instance() 加载模块并按需实例化</text>
+<rect x="776" y="100" width="306" height="72" rx="10" fill="#e7f5f1" stroke="#cfdae7"/>
+<text x="929" y="129" fill="#0b6158" font-size="18" font-weight="700" text-anchor="middle">取得接口指针</text>
+<text x="929" y="152" fill="#415872" font-size="16" font-weight="400" text-anchor="middle">qobject_cast&lt;AddService *&gt;(object)</text>
+<path d="M 348 136 L 403 136" fill="none" stroke="#234f87" stroke-width="2"/>
+<path d="M 396 140 L 405 136 L 396 132 Z" fill="#234f87"/>
+<path d="M 717 136 L 772 136" fill="none" stroke="#0b6158" stroke-width="2"/>
+<path d="M 765 140 L 774 136 L 765 132 Z" fill="#0b6158"/>
+<path d="M 191 177 L 191 219" fill="none" stroke="#234f87" stroke-width="2"/>
+<path d="M 187 212 L 191 221 L 195 212 Z" fill="#234f87"/>
+<path d="M 560 177 L 560 219" fill="none" stroke="#234f87" stroke-width="2"/>
+<path d="M 556 212 L 560 221 L 564 212 Z" fill="#234f87"/>
+<path d="M 929 177 L 929 219" fill="none" stroke="#0b6158" stroke-width="2"/>
+<path d="M 925 212 L 929 221 L 933 212 Z" fill="#0b6158"/>
+<rect x="38" y="223" width="306" height="68" rx="10" fill="#fff" stroke="#cfdae7"/>
+<text x="191" y="252" fill="#16283c" font-size="18" font-weight="700" text-anchor="middle">文件缺失或路径错误</text>
+<text x="191" y="275" fill="#415872" font-size="16" font-weight="400" text-anchor="middle">记录绝对路径、目录、文件名</text>
+<rect x="407" y="223" width="306" height="68" rx="10" fill="#fff" stroke="#cfdae7"/>
+<text x="560" y="252" fill="#16283c" font-size="18" font-weight="700" text-anchor="middle">返回空指针</text>
+<text x="560" y="275" fill="#415872" font-size="16" font-weight="400" text-anchor="middle">记录 errorString() 和二进制依赖</text>
+<rect x="776" y="223" width="306" height="68" rx="10" fill="#fff" stroke="#cfdae7"/>
+<text x="929" y="252" fill="#16283c" font-size="18" font-weight="700" text-anchor="middle">返回空接口指针</text>
+<text x="929" y="275" fill="#415872" font-size="16" font-weight="400" text-anchor="middle">记录实际类型、接口声明与元数据</text>
+<text x="38" y="337" fill="#415872" font-size="16" font-weight="400" text-anchor="start">元数据可以提前读取，用于筛选候选文件。接口查询由插件对象的元对象实现。</text>
+</g>
+</svg>
